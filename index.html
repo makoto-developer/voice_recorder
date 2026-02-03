@@ -1,0 +1,188 @@
+<!--
+autheror: makoto-developer
+created: 2026-02-01
+repository: https://github.com/makoto-developer/voice_recorder
+-->
+<!--
+CC BY-NC 4.0 License
+
+Copyright (c) 2026 makoto-developer
+
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License.
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format
+- Adapt — remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+- NonCommercial — You may not use the material for commercial purposes.
+- No additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+Notices:
+You do not have to comply with the license for elements of the material in the public domain or where your use is permitted by an applicable exception or limitation.
+
+No warranties are given. The license may not give you all of the permissions necessary for your intended use. For example, other rights such as publicity, privacy, or moral rights may limit how you use the material.
+
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Full legal code:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+---
+
+Additional Terms:
+
+While not legally required by this license, we kindly request that you:
+- Notify us when you publicly release derivative works or adaptations
+- Provide a link back to the original project
+- Describe the changes you made (optional but appreciated)
+
+Contact:
+Please open an issue on GitHub: https://github.com/makoto-developer/voice_recorder/issues
+
+This additional request does not modify the CC BY-NC 4.0 license terms above,
+but we appreciate your cooperation in keeping the community informed.
+-->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Recorder</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="app">
+    <main>
+      <!-- 波形表示エリア（一番上） -->
+      <div class="waveform-container">
+        <canvas id="waveform"></canvas>
+      </div>
+
+      <!-- タイマー + コントロールボタン -->
+      <div class="controls-section">
+        <!-- タイマー表示（左） -->
+        <div class="timer">
+          <span id="recordingTime">00:00:00</span>
+          <div id="countdownInfo" class="countdown-info"></div>
+        </div>
+
+        <!-- 録音コントロール（中央） -->
+        <div class="controls">
+          <button id="recordBtn" class="btn btn-record" title="録音開始/停止">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8"/>
+            </svg>
+          </button>
+          <button id="pauseBtn" class="btn btn-pause" disabled title="一時停止/再開">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 右側（スペーサー） -->
+        <div class="timer-spacer"></div>
+      </div>
+
+      <!-- ステータス表示 -->
+      <div class="status">
+        <span id="statusText">待機中</span>
+      </div>
+
+      <!-- タブナビゲーション -->
+      <div class="tabs">
+        <button class="tab-button active" data-tab="settings">設定</button>
+        <button class="tab-button" data-tab="history">履歴</button>
+      </div>
+
+      <!-- 設定タブ -->
+      <div id="settings-tab" class="tab-panel active">
+        <div class="settings-grid">
+          <!-- 左列 -->
+          <div class="settings-col">
+            <div class="setting-item">
+              <label>出力先</label>
+              <div class="output-dir-group">
+                <input type="text" id="outputDir" readonly placeholder="~/Downloads" />
+                <button id="selectDirBtn" class="btn-sm">選択</button>
+                <button id="openDirBtn" class="btn-sm">開く</button>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <label>ファイル名パターン</label>
+              <input type="text" id="filenamePattern" value="voice_recorder_%Y-%m-%d-%H-%M-%S" />
+            </div>
+
+            <div class="setting-item">
+              <label>開始タイマー（秒）</label>
+              <input type="number" id="startTimer" min="0" placeholder="0" />
+            </div>
+
+            <div class="setting-item">
+              <label>停止タイマー（秒）</label>
+              <input type="number" id="stopTimer" min="0" placeholder="0" />
+            </div>
+
+            <div class="setting-item">
+              <label>出力フォーマット</label>
+              <select id="outputFormat">
+                <option value="wav">WAV（無圧縮）</option>
+                <option value="mp3">MP3（圧縮）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 右列 -->
+          <div class="settings-col">
+            <div class="setting-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="silenceDetection" />
+                <span>無音検出を有効化</span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="removeSilenceImmediately" />
+                <span>無音を即座に除去</span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <label>無音レベル閾値</label>
+              <input type="number" id="silenceThreshold" value="0.01" step="0.01" min="0" max="1" />
+            </div>
+
+            <div class="setting-item">
+              <label>無音継続時間（秒）</label>
+              <input type="number" id="silenceDuration" value="0.5" step="0.1" min="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 履歴タブ -->
+      <div id="history-tab" class="tab-panel">
+        <div class="history-controls">
+          <button id="clearHistoryBtn" class="btn-sm">履歴をクリア</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <!-- 履歴アイテムが動的に追加される -->
+        </div>
+      </div>
+    </main>
+
+    <!-- 非表示のAudio要素 -->
+    <audio id="audioPlayer" style="display: none;"></audio>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/history.js"></script>
+  <script type="module" src="/src/player.js"></script>
+</body>
+</html>

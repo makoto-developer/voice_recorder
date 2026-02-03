@@ -1,0 +1,71 @@
+name: ❓ 質問
+description: 使い方や仕様についての質問
+title: "[質問] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご質問ありがとうございます！
+        以下の情報を記入していただくと、回答がスムーズになります。
+
+        **よくある質問を確認しましたか？**
+        まず [README.md](https://github.com/makoto-developer/voice_recorder_for_macos/blob/main/README.md) をご確認ください。
+
+  - type: textarea
+    id: question
+    attributes:
+      label: 質問内容
+      description: 何についてお聞きになりたいですか？
+      placeholder: |
+        例）
+        - システムオーディオの録音許可を求められましたが、どこで設定すればよいですか？
+        - MP3とWAVのどちらで保存すべきですか？
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: カテゴリ
+      description: 質問の種類を選択してください
+      options:
+        - 使い方・操作方法
+        - 機能・仕様について
+        - インストール・セットアップ
+        - トラブルシューティング
+        - ライセンス・利用規約
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-tried
+    attributes:
+      label: 試したこと
+      description: これまでに試したことや調べたことがあれば教えてください（任意）
+      placeholder: |
+        例）
+        - システム設定のプライバシー設定を確認したが、該当項目が見つからない
+        - README.mdを確認したが、該当する情報がなかった
+
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOSバージョン
+      description: お使いのmacOSのバージョンを教えてください（該当する場合）
+      placeholder: 例）macOS Sonoma 14.2
+
+  - type: input
+    id: app-version
+    attributes:
+      label: アプリバージョン
+      description: アプリのバージョンを教えてください（該当する場合）
+      placeholder: 例）v0.1.0
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: 追加情報
+      description: スクリーンショットや関連する情報があれば追加してください
+      placeholder: スクリーンショットをドラッグ&ドロップで貼り付けできます

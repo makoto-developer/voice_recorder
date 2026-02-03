@@ -1,0 +1,29 @@
+# EditorConfig: https://EditorConfig.org
+
+# トップレベル設定
+root = true
+
+# 全ファイル共通
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# JavaScript/TypeScript/JSON/HTML/CSS
+[*.{js,ts,json,html,css}]
+indent_size = 2
+
+# YAML
+[*.{yml,yaml}]
+indent_size = 2
+
+# Markdown（末尾スペースを保持）
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefileはタブが必須
+[Makefile]
+indent_style = tab

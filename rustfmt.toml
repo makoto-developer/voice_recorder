@@ -1,0 +1,40 @@
+# Rustfmt設定
+# https://rust-lang.github.io/rustfmt/
+
+# エディション
+edition = "2024"
+
+# インデント（スペース4文字）
+tab_spaces = 4
+hard_tabs = false
+
+# 最大行幅
+max_width = 100
+
+# コメントの最大幅
+comment_width = 80
+
+# インポート
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+
+# 構造体・列挙型
+use_small_heuristics = "Default"
+
+# 改行
+newline_style = "Unix"
+
+# 末尾のカンマ
+trailing_comma = "Vertical"
+
+# match式
+match_block_trailing_comma = true
+
+# 空行
+blank_lines_upper_bound = 2
+
+# チェーンメソッド
+chain_width = 60
+
+# 関数呼び出し
+fn_call_width = 60

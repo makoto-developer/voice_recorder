@@ -1,0 +1,80 @@
+name: 📢 公開報告
+description: プロジェクトで本アプリを公開した際の報告
+title: "[公開報告] "
+labels: ["公開報告", "showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本アプリをプロジェクトで公開された際は、こちらからご報告ください！
+
+        **ライセンス確認**
+        - ✅ CC-BY-NC-4.0ライセンスに準拠していますか？
+        - ✅ 営利目的での利用ではありませんか？
+        - ✅ 本リポジトリへのクレジット表記をしていますか？
+
+  - type: input
+    id: project-name
+    attributes:
+      label: プロジェクト名
+      description: 公開したプロジェクトの名前を教えてください
+      placeholder: 例）○○大学 研究プロジェクト
+    validations:
+      required: true
+
+  - type: input
+    id: publication-url
+    attributes:
+      label: 公開URL
+      description: 公開したプロジェクトのURL（任意）
+      placeholder: https://example.com/your-project
+
+  - type: textarea
+    id: project-description
+    attributes:
+      label: プロジェクト概要
+      description: どのようなプロジェクトで本アプリを利用されたか教えてください
+      placeholder: |
+        例）
+        - オンライン授業の録音用ツールとして活用
+        - ポッドキャスト制作のための音声収録
+        - 研究目的での音声データ収集
+    validations:
+      required: true
+
+  - type: dropdown
+    id: usage-type
+    attributes:
+      label: 利用目的
+      description: 主な利用目的を選択してください
+      options:
+        - 教育・研究
+        - 個人プロジェクト
+        - 非営利団体での利用
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: feedback
+    attributes:
+      label: フィードバック
+      description: 使ってみた感想や改善提案があれば教えてください（任意）
+      placeholder: |
+        例）
+        - システムオーディオの録音が簡単にできて助かりました
+        - 無音検出機能が便利でした
+        - ○○機能があるとより良いと思います
+
+  - type: checkboxes
+    id: license-confirmation
+    attributes:
+      label: ライセンス確認
+      description: 以下の項目を確認してください
+      options:
+        - label: CC-BY-NC-4.0ライセンスの条件を理解し、遵守しています
+          required: true
+        - label: 営利目的での利用ではありません
+          required: true
+        - label: 本リポジトリへのクレジット表記を行っています
+          required: true

@@ -1,0 +1,88 @@
+name: 🐛 バグ報告
+description: アプリの不具合を報告
+title: "[バグ] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        バグを報告していただきありがとうございます！
+        以下の情報を記入していただくと、問題の解決がスムーズになります。
+
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: バグの内容
+      description: どのような不具合が発生しましたか？
+      placeholder: 例）録音開始ボタンを押しても録音が開始されない
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: 再現手順
+      description: バグを再現するための手順を教えてください
+      placeholder: |
+        1. アプリを起動
+        2. 録音開始ボタンをクリック
+        3. エラーが表示される
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: 期待される動作
+      description: 本来どのように動作すべきでしたか？
+      placeholder: 例）録音が開始され、音声が保存される
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: 実際の動作
+      description: 実際にはどうなりましたか？
+      placeholder: 例）エラーメッセージが表示され、録音が開始されない
+
+  - type: textarea
+    id: error-message
+    attributes:
+      label: エラーメッセージ
+      description: エラーメッセージやログがあれば貼り付けてください
+      placeholder: |
+        例）
+        [ERROR] Failed to start recording: Permission denied
+      render: shell
+
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOSバージョン
+      description: お使いのmacOSのバージョンを教えてください
+      placeholder: 例）macOS Sonoma 14.2
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: アプリバージョン
+      description: アプリのバージョンを教えてください（「について」メニューから確認できます）
+      placeholder: 例）v0.1.0
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: 追加情報
+      description: スクリーンショットや関連する情報があれば追加してください
+      placeholder: スクリーンショットをドラッグ&ドロップで貼り付けできます
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 確認事項
+      options:
+        - label: 既存のIssueに同じ報告がないか確認しました
+          required: true
+        - label: 最新バージョンを使用しています
+          required: false

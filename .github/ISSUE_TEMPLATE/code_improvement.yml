@@ -1,0 +1,135 @@
+name: 🔧 コード改善
+description: リファクタリング、パフォーマンス改善、技術的負債の解消など
+title: "[コード改善] "
+labels: ["improvement", "refactoring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        コード改善の提案をありがとうございます！
+        より良いコードベースを目指して、改善内容を詳しく教えてください。
+
+  - type: dropdown
+    id: improvement-type
+    attributes:
+      label: 改善の種類
+      description: どのような改善ですか？
+      options:
+        - リファクタリング（コードの構造改善）
+        - パフォーマンス改善（速度・メモリ最適化）
+        - コード品質向上（可読性・保守性）
+        - 技術的負債の解消
+        - アーキテクチャ改善
+        - 依存関係の更新・整理
+        - テストの改善・追加
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-situation
+    attributes:
+      label: 現状の問題点
+      description: 現在のコードのどこに問題がありますか？
+      placeholder: |
+        例）
+        - 関数が長すぎて理解しづらい
+        - 同じようなコードが複数箇所に散らばっている
+        - パフォーマンスが悪く、処理に時間がかかる
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected-files
+    attributes:
+      label: 該当ファイル・モジュール
+      description: 改善が必要なファイルやモジュールを教えてください
+      placeholder: |
+        例）
+        - src/audio/recorder.rs
+        - src/ui/main_window.rs
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: 提案する改善内容
+      description: どのように改善すると良いと思いますか？
+      placeholder: |
+        例）
+        - 長い関数を複数の小さな関数に分割
+        - 共通処理をユーティリティ関数として抽出
+        - キャッシュを導入して不要な計算を削減
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-benefits
+    attributes:
+      label: 期待される効果
+      description: この改善によってどのような効果が得られますか？
+      placeholder: |
+        例）
+        - コードの可読性が向上し、バグ修正が容易になる
+        - 処理速度が30%向上する
+        - テストが書きやすくなり、品質が向上する
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 影響範囲
+      description: この改善による影響はどの程度ですか？
+      options:
+        - 小（単一のファイル・関数のみ）
+        - 中（複数のファイル・モジュール）
+        - 大（システム全体に影響）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: breaking-change
+    attributes:
+      label: 破壊的変更
+      description: この改善により既存の機能が影響を受けますか？
+      options:
+        - なし（内部実装のみ）
+        - あり（APIやインターフェースが変更される）
+    validations:
+      required: true
+
+  - type: textarea
+    id: code-example
+    attributes:
+      label: コード例（任意）
+      description: 改善前後のコードの例があれば教えてください
+      placeholder: |
+        ### Before
+        ```rust
+        // 改善前のコード
+        ```
+
+        ### After
+        ```rust
+        // 改善後のコード
+        ```
+      render: markdown
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: 追加情報
+      description: 参考となる情報やベンチマーク結果などがあれば追加してください
+      placeholder: 関連するドキュメントやベンチマーク結果など
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 確認事項
+      options:
+        - label: 既存のIssueに同じ改善提案がないか確認しました
+          required: true
+        - label: この改善が既存の機能を破壊しないことを確認しました（または破壊的変更について説明しました）
+          required: true

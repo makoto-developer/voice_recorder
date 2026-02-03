@@ -1,0 +1,53 @@
+{
+  "name": "voice-recorder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "システムオーディオ録音アプリケーション。システムから再生されている音声を高品質で録音できます。",
+  "author": "makoto-developer",
+  "license": "CC-BY-NC-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makoto-developer/voice_recorder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/makoto-developer/voice_recorder/issues"
+  },
+  "homepage": "https://github.com/makoto-developer/voice_recorder#readme",
+  "keywords": [
+    "voice",
+    "recorder",
+    "audio",
+    "recording",
+    "macos",
+    "system-audio",
+    "screen-capture-kit",
+    "tauri",
+    "mp3",
+    "wav",
+    "silence-detection"
+  ],
+  "packageManager": "pnpm@10.18.3",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=9"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "dev": "vite",
+    "build": "vite build && cp about.html dist/",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.6",
+    "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.1",
+    "@tauri-apps/plugin-shell": "^2.3.4"
+  }
+}

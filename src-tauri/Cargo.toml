@@ -1,0 +1,42 @@
+[package]
+name = "voice-recorder"
+version = "0.1.0"
+description = "システムオーディオ録音アプリケーション"
+authors = ["makoto-developer"]
+license = "CC-BY-NC-4.0"
+repository = "https://github.com/makoto-developer/voice_recorder"
+homepage = "https://github.com/makoto-developer/voice_recorder"
+keywords = ["audio", "recorder", "macos", "tauri", "screencapturekit"]
+categories = ["multimedia::audio"]
+edition = "2024"
+rust-version = "1.93" # edition2024サポート（stable版）
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+cc = "1.0"
+
+[dependencies]
+serde_json = "1.0.149"
+serde = { version = "1.0.228", features = ["derive"] }
+log = "0.4.29"
+tauri = { version = "2.9.5", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-log = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+cpal = "0.17.1"
+hound = "3.5.1"
+mp3lame-encoder = "0.2"
+tokio = { version = "1.49.0", features = ["full"] }
+chrono = "0.4.43"
+dirs = "6.0.0"
+lazy_static = "1.4"
+image = "0.25"
+trash = "5.2"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+

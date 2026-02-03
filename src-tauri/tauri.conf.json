@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "voice-recorder",
+  "version": "0.1.0",
+  "identifier": "com.makoto-developer.voice-recorder",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:13092",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Voice Recorder",
+        "width": 800,
+        "height": 750,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": false,
+        "skipTaskbar": true
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$HOME/Downloads/**",
+          "$HOME/Music/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": [
+      "icons/recorder_*.png"
+    ],
+    "publisher": "makoto-developer",
+    "copyright": "Copyright (c) 2026 makoto-developer. Licensed under CC BY-NC 4.0",
+    "category": "public.app-category.music",
+    "shortDescription": "システムオーディオ録音アプリ",
+    "longDescription": "システムから再生されている音声を高品質で録音でき、無音検出、WAV/MP3対応、タイマー機能などを搭載しています。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

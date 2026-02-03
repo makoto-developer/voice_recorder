@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 セキュリティ脆弱性の報告
+    url: https://github.com/makoto-developer/voice_recorder_for_macos/security/advisories/new
+    about: セキュリティ上の問題を非公開で報告してください（詳細はSECURITY.mdを参照）
+  - name: 📚 ドキュメント
+    url: https://github.com/makoto-developer/voice_recorder_for_macos/blob/main/README.md
+    about: READMEで使い方や仕様を確認できます
+  - name: 💬 ディスカッション
+    url: https://github.com/makoto-developer/voice_recorder_for_macos/discussions
+    about: 一般的な議論や意見交換はDiscussionsで行えます

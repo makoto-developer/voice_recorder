@@ -1,0 +1,85 @@
+name: 💬 フィードバック
+description: アプリに対する評価や改善点、感想など
+title: "[フィードバック] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        フィードバックをお寄せいただきありがとうございます！
+        あなたの声がVoice Recorderをより良いアプリにします。
+
+  - type: dropdown
+    id: feedback-type
+    attributes:
+      label: フィードバックの種類
+      description: どのようなフィードバックですか？
+      options:
+        - 使いやすさについて
+        - デザイン・UIについて
+        - パフォーマンスについて
+        - 機能についての感想
+        - 全体的な評価
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: feedback-content
+    attributes:
+      label: フィードバック内容
+      description: あなたの意見や感想を自由にお聞かせください
+      placeholder: |
+        例）
+        - このアプリの○○が気に入っています
+        - ○○の機能がもっと使いやすくなると嬉しいです
+        - ○○の部分が分かりにくかったです
+    validations:
+      required: true
+
+  - type: dropdown
+    id: satisfaction
+    attributes:
+      label: 満足度
+      description: 現在の満足度を教えてください
+      options:
+        - とても満足
+        - 満足
+        - 普通
+        - やや不満
+        - 不満
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: 利用シーン
+      description: どのような場面でこのアプリを使用していますか？（任意）
+      placeholder: |
+        例）
+        - オンライン会議の録音
+        - 音楽配信サービスの音声保存
+        - Podcast制作
+
+  - type: textarea
+    id: improvement-suggestions
+    attributes:
+      label: 改善提案
+      description: こうなったらもっと良くなる、という提案があれば教えてください（任意）
+      placeholder: 現状と理想のギャップを埋めるためのアイデアをお聞かせください
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: 追加情報
+      description: その他、伝えたいことがあれば記載してください
+      placeholder: スクリーンショット、参考資料など
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 確認事項
+      options:
+        - label: 建設的なフィードバックを心がけました
+          required: true

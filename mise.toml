@@ -1,0 +1,69 @@
+[tools]
+rust = "1.93.0"  # 安定版最新（2026-02-01時点）
+node = "24.13.0" # LTS最新（長期サポート版）
+pnpm = "10.18.3" # パッケージマネージャー
+
+[tasks.deps]
+description = "依存関係をインストール"
+run = [
+  "pnpm install",
+  "cd src-tauri && cargo fetch"
+]
+
+[tasks.dev]
+description = "開発サーバーを起動"
+run = "pnpm tauri dev"
+
+[tasks.build]
+description = "本番用ビルド"
+run = "pnpm tauri build"
+
+[tasks.check]
+description = "Rustコードのチェック（型チェック・lint）"
+dir = "src-tauri"
+run = [
+  "cargo check --all-targets",
+  "cargo clippy -- -D warnings"
+]
+
+[tasks.test]
+description = "テストを実行"
+dir = "src-tauri"
+run = "cargo test"
+
+[tasks.fmt]
+description = "Rustコードをフォーマット（チェックのみ）"
+dir = "src-tauri"
+run = "cargo fmt --check"
+
+[tasks.fmt-fix]
+description = "Rustコードをフォーマット（自動修正）"
+dir = "src-tauri"
+run = "cargo fmt"
+
+[tasks.clean]
+description = "ビルド成果物を削除"
+run = [
+  "rm -rf src-tauri/target",
+  "rm -rf dist",
+  "rm -rf node_modules/.vite"
+]
+
+[tasks.vite-build]
+description = "フロントエンドのみビルド"
+run = "pnpm build"
+
+[tasks.preview]
+description = "ビルド済みフロントエンドをプレビュー"
+run = "pnpm preview"
+
+[tasks.update-deps]
+description = "依存関係を更新"
+run = [
+  "pnpm update",
+  "cargo update"
+]
+
+[env]
+# 環境変数の設定（必要に応じて）
+RUST_BACKTRACE = "1"

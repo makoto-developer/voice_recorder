@@ -1,0 +1,30 @@
+# コードオーナー設定
+# 詳細: https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# デフォルトオーナー（すべてのPRで自動的にレビュアーに設定）
+* @makoto-developer
+
+# Rust/Tauriバックエンド
+/src-tauri/ @makoto-developer
+
+# オーディオ録音のコア機能（特に重要）
+/src-tauri/src/audio/ @makoto-developer
+
+# フロントエンド
+/src/ @makoto-developer
+
+# ドキュメント
+*.md @makoto-developer
+
+# 設定ファイル
+/.github/ @makoto-developer
+/.editorconfig @makoto-developer
+/rustfmt.toml @makoto-developer
+/.prettierrc @makoto-developer
+/Cargo.toml @makoto-developer
+/Cargo.lock @makoto-developer
+/package.json @makoto-developer
+/pnpm-lock.yaml @makoto-developer
+
+# セキュリティ関連
+/SECURITY.md @makoto-developer
