@@ -64,7 +64,7 @@ jobs:
         run: echo "TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
 
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           name: Release ${{ steps.tag.outputs.TAG }}
           files: |
@@ -84,7 +84,7 @@ jobs:
           shasum -a 256 *.app.tar.gz >> SHA256SUMS
 
       - name: Upload checksums
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: |
             src-tauri/target/release/bundle/dmg/SHA256SUMS
